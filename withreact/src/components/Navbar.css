@@ -1,0 +1,82 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+.size {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 10; /* Higher than background */
+}
+
+.flex {
+    display: flex;
+    list-style: none;
+    font-size: large;
+    font-weight: bold;
+    color: white;
+    width: 100vw;
+    margin-top: 30px;
+}
+
+.flex li {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 15px 0;
+    position: relative;
+    
+    /* Enhanced glow effect */
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(100, 150, 255, 0.4),
+        0 0 40px rgba(100, 150, 255, 0.3);
+    
+    /* Improved animation */
+    animation: fadeInGlow 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(0.1s * var(--i, 0)); /* Stagger effect */
+}
+
+/* Hover effects for interactive glow */
+.flex li:hover {
+    text-shadow: 
+        0 0 15px rgba(255, 255, 255, 1),
+        0 0 25px rgba(255, 255, 255, 0.8),
+        0 0 35px rgba(100, 150, 255, 0.6),
+        0 0 45px rgba(100, 150, 255, 0.5);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* Add individual delays for each list item */
+.flex li:nth-child(1) { --i: 1; }
+.flex li:nth-child(2) { --i: 2; }
+.flex li:nth-child(3) { --i: 3; }
+
+.center {
+    display: flex;
+    justify-content: center;
+}
+
+
+@keyframes fadeInGlow {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+        text-shadow: 
+            0 0 0px rgba(255, 255, 255, 0),
+            0 0 0px rgba(255, 255, 255, 0),
+            0 0 0px rgba(100, 150, 255, 0),
+            0 0 0px rgba(100, 150, 255, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow: 
+            0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 20px rgba(255, 255, 255, 0.6),
+            0 0 30px rgba(100, 150, 255, 0.4),
+            0 0 40px rgba(100, 150, 255, 0.3);
+    }
+}
